@@ -1,0 +1,243 @@
+import argparse
+import re
+import sys
+from pathlib import Path
+import yaml
+import difflib
+
+
+# ================================================================
+# 🤖 BOT SOBERANO — Ejecutor de Fase 1 y Fase 2
+# ================================================================
+class BotSoberano:
+
+    def __init__(self):
+        print("🤖 BOT SOBERANO ACTIVADO — listo para aplicar correcciones")
+
+    # ============================================================
+    # 🟣 FASE 1 — Corrección mecánica
+    # ============================================================
+    def fase1(self):
+        """
+        Corrección mecánica básica en TODOS los .py del repositorio:
+          - tabs → 4 espacios
+          - remover espacios finales
+          - normalizar líneas vacías
+        NO toca lógica, funciones, clases, ni arquitectura.
+        """
+        archivos = list(Path(".").glob("**/*.py"))
+        print(f"🔍 Analizando {len(archivos)} archivos Python...")
+
+        for archivo in archivos:
+            self._corregir_archivo_mecanico(archivo)
+
+        print("✅ FASE 1 completa — el repositorio está sintácticamente limpio.")
+
+    def _corregir_archivo_mecanico(self, archivo: Path):
+        contenido_original = archivo.read_text(encoding="utf-8", errors="ignore").splitlines()
+        contenido = []
+        blank_streak = 0
+        modificado = False
+
+        for linea in contenido_original:
+            linea_mod = linea.replace("\t", "    ")
+            linea_mod = re.sub(r"\s+$", "", linea_mod)
+
+            if linea_mod.strip() == "":
+                blank_streak += 1
+                if blank_streak > 2:
+                    continue
+            else:
+                blank_streak = 0
+
+            if linea_mod != linea:
+                modificado = True
+            contenido.append(linea_mod)
+
+        if modificado:
+            archivo.write_text("\n".join(contenido) + "\n", encoding="utf-8")
+            print(f"🔧 Archivo corregido: {archivo}")
+
+    # ============================================================
+    # 🟣 FASE 2 — Corrección quirúrgica según Carta Gantt
+    # ============================================================
+    def fase2(self, gantt_file):
+        """
+        Analiza la carta gantt y aplica cambios quirúrgicos
+        SOLO donde la carta lo indique.
+        """
+        print(f"📄 Cargando carta Gantt: {gantt_file}")
+        gantt = yaml.safe_load(Path(gantt_file).read_text(encoding="utf-8"))
+
+        errores = gantt.get("errores", [])
+        if not errores:
+            print("⚠️ No hay errores definidos en la carta Gantt.")
+            return
+
+        # Buscar TODOS los .py del repo
+        archivos = list(Path(".").glob("**/*.py"))
+        print(f"🔍 Escaneando {len(archivos)} archivos...")
+
+        for error in errores:
+            print(f"\n🔎 Aplicando {error['id']} — {error['descripcion']}")
+
+            patron = error["match"]["patron"]
+            tipo_match = error["match"]["tipo"]
+            accion = error["accion"]
+            restricciones = error.get("restricciones", [])
+
+            archivos_objetivo = error.get("archivos_objetivo", "*.py")
+
+            archivos_coincidentes = [
+                a for a in archivos if a.match(archivos_objetivo)
+            ]
+
+            for archivo in archivos_coincidentes:
+                self._aplicar_error_en_archivo(
+                    archivo, patron, tipo_match, accion, restricciones
+                )
+
+        print("\n🟢 FASE 2 finalizada — Parcheo quirúrgico completo.")
+
+    # ========================================================================
+    # 🔧 IMPLEMENTACIÓN INTERNA DE PARCHEO
+    # ========================================================================
+    def _aplicar_error_en_archivo(self, archivo, patron, tipo_match, accion, restricciones):
+        contenido = archivo.read_text(encoding="utf-8", errors="ignore").splitlines()
+        original = list(contenido)
+        idx_objetivo = None
+
+        # Buscar línea objetivo
+        for i, linea in enumerate(contenido):
+            if tipo_match == "texto" and patron in linea:
+                idx_objetivo = i
+                break
+            elif tipo_match == "regex" and re.search(patron, linea):
+                idx_objetivo = i
+                break
+
+        if idx_objetivo is None:
+            return  # no aplica en este archivo
+
+        print(f"   → Match encontrado en: {archivo}")
+
+        tipo_accion = accion["tipo"]
+
+        if tipo_accion == "mover_bloque":
+            self._accion_mover_bloque(contenido, idx_objetivo, accion)
+
+        elif tipo_accion == "eliminar_duplicado":
+            self._accion_eliminar_duplicado(contenido, patron)
+
+        elif tipo_accion == "convertir_en_metodo":
+            self._accion_convertir_metodo(contenido, idx_objetivo, accion)
+
+        elif tipo_accion == "asegurar_inicializacion":
+            self._accion_insertar_bloque(contenido, idx_objetivo, accion, antes=True)
+
+        elif tipo_accion == "extraer_metodo":
+            self._accion_extraer_metodo(contenido, accion)
+
+        elif tipo_accion == "centralizar_estado":
+            self._accion_insertar_bloque(contenido, idx_objetivo, accion, antes=False)
+
+        elif tipo_accion == "reemplazar_return":
+            self._accion_reemplazar_return(contenido, idx_objetivo, accion)
+
+        elif tipo_accion == "crear_alias":
+            self._accion_insertar_bloque(contenido, idx_objetivo, accion, antes=False)
+
+        archivo.write_text("\n".join(contenido) + "\n", encoding="utf-8")
+
+        self._mostrar_diff(original, contenido)
+
+    # ========================================================================
+    # 🔧 ACCIONES INTERNAS
+    # ========================================================================
+    def _accion_insertar_bloque(self, contenido, idx, accion, antes):
+        bloque = accion["nuevo_bloque"].splitlines()
+        indent = self._indent(contenido[idx])
+        bloque = [indent + l if l.strip() else "" for l in bloque]
+        pos = idx if antes else idx + 1
+        for i, linea in enumerate(bloque):
+            contenido.insert(pos + i, linea)
+
+    def _accion_mover_bloque(self, contenido, idx, accion):
+        bloque = accion["nuevo_bloque"].splitlines()
+        destino_patron = accion["destino"]["patron"]
+        destino_tipo = accion["destino"]["tipo"]
+
+        # encontrar destino
+        destino_idx = None
+        for i, linea in enumerate(contenido):
+            if destino_patron in linea:
+                destino_idx = i
+                break
+
+        if destino_idx is None:
+            print("⚠️ Destino no encontrado, se omite.")
+            return
+
+        # insertar después/antes
+        indent = self._indent(contenido[destino_idx])
+        bloque = [indent + l if l.strip() else "" for l in bloque]
+        contenido[destino_idx + 1:destino_idx + 1] = bloque
+
+    def _accion_eliminar_duplicado(self, contenido, patron):
+        indices = [i for i, l in enumerate(contenido) if patron in l]
+        if len(indices) <= 1:
+            return
+        for idx in sorted(indices[1:], reverse=True):
+            contenido.pop(idx)
+
+    def _accion_convertir_metodo(self, contenido, idx, accion):
+        bloque = accion["nuevo_bloque"].splitlines()
+        indent = self._indent(contenido[idx])
+        bloque = [indent + l for l in bloque]
+        contenido[idx:idx] = bloque
+
+    def _accion_extraer_metodo(self, contenido, accion):
+        bloque = accion["nuevo_bloque"].splitlines()
+        for i, linea in enumerate(bloque):
+            contenido.append(linea)
+
+    def _accion_reemplazar_return(self, contenido, idx, accion):
+        contenido[idx] = accion["nuevo_bloque"]
+
+    # ========================================================================
+    # 🔧 UTILIDADES
+    # ========================================================================
+    def _indent(self, linea):
+        return re.match(r"^\s*", linea).group(0)
+
+    def _mostrar_diff(self, original, nuevo):
+        print("\n--- DIFF APLICADO ---")
+        diff = difflib.unified_diff(
+            [l + "\n" for l in original],
+            [l + "\n" for l in nuevo],
+            fromfile="original",
+            tofile="modificado",
+        )
+        for line in diff:
+            sys.stdout.write(line)
+
+
+# ========================================================================
+# 🧪 CLI — Para ser ejecutado desde Copilot
+# ========================================================================
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("fase", choices=["fase1", "fase2"])
+    parser.add_argument("--gantt", required=False)
+
+    args = parser.parse_args()
+    bot = BotSoberano()
+
+    if args.fase == "fase1":
+        bot.fase1()
+    elif args.fase == "fase2":
+        if not args.gantt:
+            print("❌ Debes indicar --gantt archivo.yaml")
+            sys.exit(1)
+        bot.fase2(args.gantt)
+
