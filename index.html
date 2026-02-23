@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bella Vista - Vive la comodidad que mereces. Proyecto inmobiliario premium con diseño arquitectónico excepcional.">
+    <title>Bella Vista - Vive la comodidad que mereces</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Full Screen Loader -->
+    <div id="loader" class="loader active">
+        <div class="loader-content">
+            <h1 class="loader-title">Bella Vista</h1>
+            <p class="loader-subtitle">Vive la comodidad que mereces</p>
+        </div>
+    </div>
+
+    <!-- Sticky Transparent Navbar -->
+    <nav id="navbar" class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">BELLA VISTA</div>
+            <ul class="navbar-menu">
+                <li><a href="#concepto" class="nav-link">Concepto</a></li>
+                <li><a href="#ubicacion" class="nav-link">Ubicación</a></li>
+                <li><a href="#arquitectura" class="nav-link">Arquitectura</a></li>
+                <li><a href="#amenidades" class="nav-link">Amenidades</a></li>
+                <li><a href="#precios" class="nav-link">Precios</a></li>
+                <li><a href="#galeria" class="nav-link">Galería</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+            <button class="navbar-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Floating Agendar Visita Button -->
+    <a href="#contacto" class="floating-btn">Agendar Visita</a>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <video id="hero-video" class="hero-video" autoplay muted loop playsinline>
+            <source src="assets/videos/hero-video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">BELLA VISTA</h1>
+            <div class="hero-controls">
+                <button id="sound-btn" class="pill-btn">
+                    <span id="sound-icon">🔇</span> Activar Sonido
+                </button>
+                <button id="skip-btn" class="pill-btn pill-btn-secondary">Saltar Video</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Concepto Section -->
+    <section id="concepto" class="section split-section">
+        <div class="container">
+            <div class="split-layout">
+                <div class="split-image" data-aos="fade-right">
+                    <img src="assets/images/concepto.jpg" alt="Concepto arquitectónico Bella Vista">
+                </div>
+                <div class="split-content" data-aos="fade-left">
+                    <h2 class="section-title">El Concepto</h2>
+                    <div class="section-subtitle">Arquitectura que inspira</div>
+                    <p class="section-text">
+                        Bella Vista es más que un proyecto inmobiliario. Es una experiencia de vida diseñada para quienes 
+                        aprecian la elegancia en cada detalle. Espacios amplios, diseño contemporáneo y acabados de primera 
+                        calidad se conjugan para crear el hogar de tus sueños.
+                    </p>
+                    <p class="section-text">
+                        Cada residencia ha sido cuidadosamente diseñada para maximizar la luz natural, optimizar los espacios 
+                        y crear una conexión armoniosa con el entorno. La arquitectura minimalista se encuentra con la 
+                        funcionalidad moderna, ofreciendo un estilo de vida sin compromisos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación Section -->
+    <section id="ubicacion" class="section split-section dark-section">
+        <div class="container">
+            <div class="split-layout split-layout-reverse">
+                <div class="split-content" data-aos="fade-right">
+                    <h2 class="section-title">Ubicación Privilegiada</h2>
+                    <div class="section-subtitle">En el corazón de todo</div>
+                    <p class="section-text">
+                        Estratégicamente ubicado en una de las zonas más exclusivas de la ciudad, Bella Vista te ofrece 
+                        acceso inmediato a los mejores servicios, centros comerciales, escuelas y espacios de entretenimiento.
+                    </p>
+                    <p class="section-text">
+                        Conectividad perfecta con las principales vías de acceso, rodeado de naturaleza y con la tranquilidad 
+                        que mereces para tu familia.
+                    </p>
+                    <ul class="features-list">
+                        <li>A 5 minutos del centro comercial principal</li>
+                        <li>Acceso directo a vías principales</li>
+                        <li>Zona residencial exclusiva y segura</li>
+                        <li>Rodeado de áreas verdes</li>
+                    </ul>
+                </div>
+                <div class="split-image" data-aos="fade-left">
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.0193405842!2d-122.41941508468166!3d37.77492977975903!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c6c8f4459%3A0xb10ed6d9b5050fa5!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1234567890123"
+                            width="100%"
+                            height="100%"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arquitectura Interactive Section -->
+    <section id="arquitectura" class="section arquitectura-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Arquitectura Excepcional</h2>
+                <div class="section-subtitle">Diseño que trasciende</div>
+            </div>
+            
+            <div class="split-layout">
+                <div class="split-image" data-aos="fade-right">
+                    <img id="arq-image" src="assets/images/arquitectura-main.jpg" alt="Arquitectura Bella Vista" class="arq-main-image">
+                </div>
+                <div class="split-content" data-aos="fade-left">
+                    <div class="arq-cards">
+                        <div class="arq-card active" data-type="residencia">
+                            <div class="arq-card-header">
+                                <h3>Residencia Principal</h3>
+                                <span class="arq-card-icon">→</span>
+                            </div>
+                            <ul class="arq-features">
+                                <li>3 dormitorios en suite</li>
+                                <li>320 m² terreno</li>
+                                <li>223 m² construidos</li>
+                                <li>Piscina privada</li>
+                                <li>Churrasquera integrada</li>
+                                <li>Living-comedor conectado a cocina</li>
+                            </ul>
+                        </div>
+
+                        <div class="arq-card" data-type="espacios">
+                            <div class="arq-card-header">
+                                <h3>Espacios Comunes</h3>
+                                <span class="arq-card-icon">→</span>
+                            </div>
+                            <ul class="arq-features">
+                                <li>Áreas verdes amplias</li>
+                                <li>Sala de eventos</li>
+                                <li>Gimnasio equipado</li>
+                                <li>Piscina comunitaria</li>
+                                <li>Área de juegos infantiles</li>
+                                <li>Senderos peatonales</li>
+                            </ul>
+                        </div>
+
+                        <div class="arq-card" data-type="acabados">
+                            <div class="arq-card-header">
+                                <h3>Acabados Premium</h3>
+                                <span class="arq-card-icon">→</span>
+                            </div>
+                            <ul class="arq-features">
+                                <li>Pisos de porcelanato</li>
+                                <li>Carpintería de aluminio</li>
+                                <li>Cocina modular completa</li>
+                                <li>Baños con grifería importada</li>
+                                <li>Sistema de climatización</li>
+                                <li>Domótica integrada</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenidades Section -->
+    <section id="amenidades" class="section amenidades-section dark-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Amenidades</h2>
+                <div class="section-subtitle">Todo lo que necesitas</div>
+            </div>
+            
+            <div class="amenidades-grid" data-aos="fade-up">
+                <div class="amenidad-item">
+                    <div class="amenidad-icon">🏊</div>
+                    <h3>Piscina</h3>
+                    <p>Privada y comunitaria</p>
+                </div>
+                <div class="amenidad-item">
+                    <div class="amenidad-icon">💪</div>
+                    <h3>Gimnasio</h3>
+                    <p>Totalmente equipado</p>
+                </div>
+                <div class="amenidad-item">
+                    <div class="amenidad-icon">🎯</div>
+                    <h3>Área Social</h3>
+                    <p>Salón de eventos</p>
+                </div>
+                <div class="amenidad-item">
+                    <div class="amenidad-icon">🌳</div>
+                    <h3>Áreas Verdes</h3>
+                    <p>Espacios naturales</p>
+                </div>
+                <div class="amenidad-item">
+                    <div class="amenidad-icon">🔒</div>
+                    <h3>Seguridad 24/7</h3>
+                    <p>Vigilancia permanente</p>
+                </div>
+                <div class="amenidad-item">
+                    <div class="amenidad-icon">🚗</div>
+                    <h3>Estacionamiento</h3>
+                    <p>Múltiples espacios</p>
+                </div>
+            </div>
+
+            <div class="amenidades-video" data-aos="fade-up">
+                <video autoplay muted loop playsinline class="amenidades-video-player">
+                    <source src="assets/videos/amenidades.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estilo de Vida Section -->
+    <section id="estilo-vida" class="section split-section">
+        <div class="container">
+            <div class="split-layout split-layout-reverse">
+                <div class="split-content" data-aos="fade-right">
+                    <h2 class="section-title">Estilo de Vida</h2>
+                    <div class="section-subtitle">Vive como siempre soñaste</div>
+                    <p class="section-text">
+                        Bella Vista no es solo un lugar para vivir, es un estilo de vida. Cada mañana despierta rodeado 
+                        de naturaleza, con todas las comodidades modernas al alcance de tu mano.
+                    </p>
+                    <p class="section-text">
+                        Disfruta de tardes en tu piscina privada, reuniones familiares en espacios diseñados para el confort, 
+                        y la tranquilidad de vivir en una comunidad exclusiva que comparte tus valores.
+                    </p>
+                    <p class="section-text">
+                        La vida que mereces, el hogar que has esperado.
+                    </p>
+                </div>
+                <div class="split-image" data-aos="fade-left">
+                    <img src="assets/images/estilo-vida.jpg" alt="Estilo de vida Bella Vista">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="precios" class="section pricing-section dark-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Inversión</h2>
+                <div class="section-subtitle">Planes accesibles para tu futuro</div>
+            </div>
+            
+            <div class="pricing-grid" data-aos="fade-up">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Residencia Estándar</h3>
+                        <div class="pricing-price">
+                            <span class="currency">$</span>
+                            <span class="amount">285,000</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>3 dormitorios en suite</li>
+                        <li>223 m² construidos</li>
+                        <li>320 m² de terreno</li>
+                        <li>Piscina privada</li>
+                        <li>Churrasquera</li>
+                    </ul>
+                    <button class="pill-btn pill-btn-gold">Más Información</button>
+                </div>
+
+                <div class="pricing-card pricing-card-featured">
+                    <div class="pricing-badge">DESTACADO</div>
+                    <div class="pricing-header">
+                        <h3>Residencia Premium</h3>
+                        <div class="pricing-price">
+                            <span class="currency">$</span>
+                            <span class="amount">345,000</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>4 dormitorios en suite</li>
+                        <li>285 m² construidos</li>
+                        <li>420 m² de terreno</li>
+                        <li>Piscina privada con jacuzzi</li>
+                        <li>Churrasquera premium</li>
+                        <li>Acabados de lujo</li>
+                    </ul>
+                    <button class="pill-btn pill-btn-gold">Más Información</button>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Residencia Deluxe</h3>
+                        <div class="pricing-price">
+                            <span class="currency">$</span>
+                            <span class="amount">425,000</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>5 dormitorios en suite</li>
+                        <li>350 m² construidos</li>
+                        <li>550 m² de terreno</li>
+                        <li>Piscina infinity privada</li>
+                        <li>Área BBQ completa</li>
+                        <li>Smart home incluido</li>
+                    </ul>
+                    <button class="pill-btn pill-btn-gold">Más Información</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria" class="section gallery-section">
+        <div class="container-fluid">
+            <div class="section-header text-center">
+                <h2 class="section-title">Galería</h2>
+                <div class="section-subtitle">Explora cada detalle</div>
+            </div>
+            
+            <div class="gallery-grid" data-aos="fade-up">
+                <div class="gallery-item" data-index="0">
+                    <img src="assets/images/gallery-1.jpg" alt="Vista exterior Bella Vista">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">+</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="1">
+                    <img src="assets/images/gallery-2.jpg" alt="Interior sala de estar">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">+</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="2">
+                    <img src="assets/images/gallery-3.jpg" alt="Cocina moderna">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">+</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="3">
+                    <img src="assets/images/gallery-4.jpg" alt="Dormitorio principal">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">+</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="4">
+                    <img src="assets/images/gallery-5.jpg" alt="Piscina privada">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">+</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="5">
+                    <img src="assets/images/gallery-6.jpg" alt="Área de churrasquera">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">+</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="6">
+                    <img src="assets/images/gallery-7.jpg" alt="Baño suite">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">+</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="7">
+                    <img src="assets/images/gallery-8.jpg" alt="Vista nocturna">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">+</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-close" aria-label="Cerrar">&times;</button>
+        <button class="lightbox-prev" aria-label="Anterior">‹</button>
+        <button class="lightbox-next" aria-label="Siguiente">›</button>
+        <img id="lightbox-image" src="" alt="">
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="section contact-section dark-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Contacto</h2>
+                <div class="section-subtitle">Agenda tu visita hoy</div>
+            </div>
+            
+            <div class="contact-wrapper" data-aos="fade-up">
+                <form id="contact-form" class="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Nombre completo" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Correo electrónico" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" placeholder="Teléfono" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Mensaje (opcional)" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="pill-btn pill-btn-gold pill-btn-large">Enviar Mensaje</button>
+                </form>
+                <div id="form-success" class="form-success">
+                    <div class="success-icon">✓</div>
+                    <h3>¡Mensaje enviado!</h3>
+                    <p>Nos pondremos en contacto contigo pronto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><a href="tel:+59512345678">+595 123 456 789</a></li>
+                        <li><a href="mailto:info@bellavista.com">info@bellavista.com</a></li>
+                        <li>Lunes a Viernes: 9:00 - 18:00</li>
+                        <li>Sábados: 9:00 - 14:00</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Dirección</h3>
+                    <ul>
+                        <li>Av. Principal 1234</li>
+                        <li>Zona Exclusiva</li>
+                        <li>Asunción, Paraguay</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Redes Sociales</h3>
+                    <ul class="footer-social">
+                        <li><a href="#" target="_blank">Facebook</a></li>
+                        <li><a href="#" target="_blank">Instagram</a></li>
+                        <li><a href="#" target="_blank">LinkedIn</a></li>
+                        <li><a href="#" target="_blank">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Bella Vista. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
