@@ -13,6 +13,10 @@ class BotSoberano:
 
     def __init__(self):
         print("🤖 BOT SOBERANO ACTIVADO — listo para aplicar correcciones")
+        self._capital_protegido = True
+        self._regimen_riesgo = False
+        self._cobertura_activada = True
+        print("🛡️ COBERTURA INSTALADA — protección de capital activa")
 
     # ============================================================
     # 🟣 FASE 1 — Corrección mecánica
@@ -25,6 +29,9 @@ class BotSoberano:
           - normalizar líneas vacías
         NO toca lógica, funciones, clases, ni arquitectura.
         """
+        if not self._validar_cobertura():
+            return
+
         archivos = list(Path(".").glob("**/*.py"))
         print(f"🔍 Analizando {len(archivos)} archivos Python...")
 
@@ -66,6 +73,9 @@ class BotSoberano:
         Analiza la carta gantt y aplica cambios quirúrgicos
         SOLO donde la carta lo indique.
         """
+        if not self._validar_cobertura():
+            return
+
         print(f"📄 Cargando carta Gantt: {gantt_file}")
         gantt = yaml.safe_load(Path(gantt_file).read_text(encoding="utf-8"))
 
@@ -93,9 +103,12 @@ class BotSoberano:
             ]
 
             for archivo in archivos_coincidentes:
-                self._aplicar_error_en_archivo(
-                    archivo, patron, tipo_match, accion, restricciones
-                )
+                if not self._evaluar_regimen_riesgo(archivo, patron):
+                    self._aplicar_error_en_archivo(
+                        archivo, patron, tipo_match, accion, restricciones
+                    )
+                else:
+                    print(f"   🛡️ Airbag activado: {archivo} protegido de cambios riesgosos")
 
         print("\n🟢 FASE 2 finalizada — Parcheo quirúrgico completo.")
 
@@ -220,6 +233,46 @@ class BotSoberano:
         )
         for line in diff:
             sys.stdout.write(line)
+
+    # ========================================================================
+    # 🛡️ MECANISMOS DE COBERTURA Y PROTECCIÓN
+    # ========================================================================
+    def _validar_cobertura(self):
+        """
+        Valida que el sistema de cobertura está activo.
+        No frena la expansión, solo verifica el estado.
+        """
+        if not self._cobertura_activada:
+            print("⚠️ Cobertura no activada. Abortando operación por seguridad.")
+            return False
+        return True
+
+    def _evaluar_regimen_riesgo(self, archivo, patron):
+        """
+        Evalúa si el archivo/patrón está en régimen de riesgo.
+        Actúa como airbag: solo protege capital crítico.
+        NO frena la expansión del sistema.
+        """
+        # Patrones que indican capital crítico (ej: __init__, main, core logic)
+        patrones_criticos = [
+            r"__init__",
+            r"def main\(",
+            r"class.*Soberano",
+            r"import sys",
+        ]
+
+        contenido = archivo.read_text(encoding="utf-8", errors="ignore")
+
+        # Si el patrón coincide con capital crítico, activar régimen de riesgo
+        for critico in patrones_criticos:
+            if re.search(critico, contenido):
+                if re.search(patron, contenido):
+                    self._regimen_riesgo = True
+                    return True
+
+        # Por defecto, no hay riesgo: permite expansión
+        self._regimen_riesgo = False
+        return False
 
 
 # ========================================================================
