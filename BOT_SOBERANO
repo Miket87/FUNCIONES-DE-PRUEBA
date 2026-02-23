@@ -11,8 +11,13 @@ import difflib
 # ================================================================
 class BotSoberano:
 
-    def __init__(self):
+    def __init__(self, modo_riesgo=False, airbag_dir=Path(".airbag")):
+        self.modo_riesgo = modo_riesgo
+        self.airbag_dir = airbag_dir
         print("🤖 BOT SOBERANO ACTIVADO — listo para aplicar correcciones")
+        if self.modo_riesgo:
+            self.airbag_dir.mkdir(parents=True, exist_ok=True)
+            print("🛟 Airbag activado — cobertura en modo riesgo")
 
     # ============================================================
     # 🟣 FASE 1 — Corrección mecánica
@@ -55,6 +60,7 @@ class BotSoberano:
             contenido.append(linea_mod)
 
         if modificado:
+            self._guardar_airbag(archivo, contenido_original)
             archivo.write_text("\n".join(contenido) + "\n", encoding="utf-8")
             print(f"🔧 Archivo corregido: {archivo}")
 
@@ -147,6 +153,7 @@ class BotSoberano:
         elif tipo_accion == "crear_alias":
             self._accion_insertar_bloque(contenido, idx_objetivo, accion, antes=False)
 
+        self._guardar_airbag(archivo, original)
         archivo.write_text("\n".join(contenido) + "\n", encoding="utf-8")
 
         self._mostrar_diff(original, contenido)
@@ -205,6 +212,20 @@ class BotSoberano:
         contenido[idx] = accion["nuevo_bloque"]
 
     # ========================================================================
+    # 🛟 AIRBAG — COBERTURA EN RÉGIMEN DE RIESGO
+    # ========================================================================
+    def _guardar_airbag(self, archivo: Path, contenido_original):
+        if not self.modo_riesgo:
+            return
+
+        destino = self.airbag_dir / archivo
+        if destino.exists():
+            return
+
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text("\n".join(contenido_original) + "\n", encoding="utf-8")
+
+    # ========================================================================
     # 🔧 UTILIDADES
     # ========================================================================
     def _indent(self, linea):
@@ -229,9 +250,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("fase", choices=["fase1", "fase2"])
     parser.add_argument("--gantt", required=False)
+    parser.add_argument("--modo-riesgo", action="store_true")
 
     args = parser.parse_args()
-    bot = BotSoberano()
+    bot = BotSoberano(modo_riesgo=args.modo_riesgo)
 
     if args.fase == "fase1":
         bot.fase1()
@@ -240,4 +262,3 @@ if __name__ == "__main__":
             print("❌ Debes indicar --gantt archivo.yaml")
             sys.exit(1)
         bot.fase2(args.gantt)
-
