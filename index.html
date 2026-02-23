@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bella Vista - Vive la comodidad que mereces. Residencias premium con diseño arquitectónico excepcional.">
+    <title>Bella Vista - Vive la comodidad que mereces</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Full Screen Loader -->
+    <div id="loader" class="loader">
+        <h1 class="loader-title">Bella Vista – Vive la comodidad que mereces</h1>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">BELLA VISTA</div>
+            <ul class="nav-menu">
+                <li><a href="#concepto" class="nav-link">Concepto</a></li>
+                <li><a href="#ubicacion" class="nav-link">Ubicación</a></li>
+                <li><a href="#arquitectura" class="nav-link">Arquitectura</a></li>
+                <li><a href="#amenidades" class="nav-link">Amenidades</a></li>
+                <li><a href="#precios" class="nav-link">Precios</a></li>
+                <li><a href="#galeria" class="nav-link">Galería</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <video id="hero-video" class="hero-video" autoplay muted loop playsinline>
+            <source src="assets/video/main-video.mp4" type="video/mp4">
+            <!-- Fallback image if video not available -->
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">BELLA VISTA</h1>
+            <div class="hero-controls">
+                <button id="sound-toggle" class="pill-btn">Activar Sonido</button>
+                <button id="skip-video" class="pill-btn">Saltar Video</button>
+            </div>
+        </div>
+        <a href="#contacto" class="floating-cta">Agendar Visita</a>
+    </section>
+
+    <!-- Concepto Section -->
+    <section id="concepto" class="split-section">
+        <div class="split-image">
+            <img src="assets/images/concepto.jpg" alt="Concepto Bella Vista">
+        </div>
+        <div class="split-content">
+            <h2 class="section-label">CONCEPTO</h2>
+            <h3 class="section-title">Vive la comodidad que mereces</h3>
+            <p class="section-text">
+                Bella Vista representa la culminación de años de experiencia en desarrollo inmobiliario premium. 
+                Un proyecto que trasciende lo convencional para ofrecer residencias que equilibran lujo, funcionalidad 
+                y bienestar en cada detalle arquitectónico.
+            </p>
+            <p class="section-text">
+                Nuestro concepto se manifiesta como una expresión de elegancia contemporánea, donde cada espacio 
+                ha sido diseñado conscientemente para elevar tu calidad de vida. Celebrando la armonía entre 
+                diseño arquitectónico excepcional y la integración natural del entorno.
+            </p>
+            <p class="section-text">
+                En Bella Vista, el lujo no es ostentación, es la experiencia de habitar espacios que responden 
+                a tus necesidades más profundas de confort, privacidad y conexión con la naturaleza.
+            </p>
+        </div>
+    </section>
+
+    <!-- Ubicación Section -->
+    <section id="ubicacion" class="split-section reverse">
+        <div class="split-content">
+            <h2 class="section-label">UBICACIÓN</h2>
+            <h3 class="section-title">Ubicación estratégica en el corazón de la ciudad</h3>
+            <p class="section-text">
+                Bella Vista se encuentra en una ubicación privilegiada, estratégicamente posicionada para 
+                ofrecerte acceso inmediato a los mejores servicios y comodidades urbanas.
+            </p>
+            <p class="section-text">
+                A tan solo minutos de centros comerciales, instituciones educativas de primer nivel, 
+                centros médicos especializados y zonas de recreación y esparcimiento.
+            </p>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.5!2d-68.119!3d-16.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTbCsDMwJzAwLjAiUyA2OMKwMDcnMDguNCJX!5e0!3m2!1ses!2sbo!4v1234567890" 
+                    width="100%" 
+                    height="400" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+        <div class="split-image">
+            <img src="assets/images/ubicacion.jpg" alt="Ubicación Bella Vista">
+        </div>
+    </section>
+
+    <!-- Arquitectura Section -->
+    <section id="arquitectura" class="arquitectura-section">
+        <div class="arquitectura-container">
+            <div class="arquitectura-image-container">
+                <img id="arquitectura-main-image" src="assets/images/arquitectura-main.jpg" alt="Arquitectura Bella Vista">
+            </div>
+            <div class="arquitectura-content">
+                <h2 class="section-label">ARQUITECTURA</h2>
+                <h3 class="section-title">Diseño arquitectónico excepcional</h3>
+                <p class="section-text">
+                    Cada residencia en Bella Vista ha sido diseñada con atención meticulosa al detalle, 
+                    ofreciendo espacios amplios, iluminados y funcionales que se adaptan a tu estilo de vida.
+                </p>
+                <div class="house-types">
+                    <div class="house-type-card" data-type="standard">
+                        <h4 class="house-type-title">Residencia Estándar</h4>
+                        <ul class="house-features">
+                            <li>3 dormitorios en suite</li>
+                            <li>320 m² terreno</li>
+                            <li>223 m² construidos</li>
+                            <li>Piscina privada</li>
+                            <li>Churrasquera integrada</li>
+                            <li>Living-comedor conectado a cocina</li>
+                        </ul>
+                    </div>
+                    <div class="house-type-card" data-type="premium">
+                        <h4 class="house-type-title">Residencia Premium</h4>
+                        <ul class="house-features">
+                            <li>4 dormitorios en suite</li>
+                            <li>450 m² terreno</li>
+                            <li>350 m² construidos</li>
+                            <li>Piscina privada con jacuzzi</li>
+                            <li>Área de entretenimiento</li>
+                            <li>Oficina privada</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="arquitectura-actions">
+                    <button class="pill-btn secondary">Descargar Brochure</button>
+                    <button class="pill-btn secondary">Descargar Planos</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenidades Section -->
+    <section id="amenidades" class="split-section">
+        <div class="split-image">
+            <img src="assets/images/amenidades.jpg" alt="Amenidades Bella Vista">
+        </div>
+        <div class="split-content">
+            <h2 class="section-label">AMENIDADES</h2>
+            <h3 class="section-title">Espacios diseñados para tu bienestar</h3>
+            <p class="section-text">
+                Las amenidades de Bella Vista han sido perfectamente diseñadas para el disfrute y la 
+                conexión entre residentes, proporcionando espacios de ocio y recreación que complementan 
+                tu estilo de vida.
+            </p>
+            <ul class="amenities-list">
+                <li>Club house con área social</li>
+                <li>Piscina comunitaria</li>
+                <li>Gimnasio equipado</li>
+                <li>Área de juegos infantiles</li>
+                <li>Zonas verdes y jardines</li>
+                <li>Área de parrillas</li>
+                <li>Seguridad 24/7</li>
+                <li>Estacionamiento privado</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Estilo de Vida Section -->
+    <section id="estilo-vida" class="split-section reverse">
+        <div class="split-content">
+            <h2 class="section-label">ESTILO DE VIDA</h2>
+            <h3 class="section-title">Una filosofía de vida donde el confort es experiencia</h3>
+            <p class="section-text">
+                En Bella Vista, cada detalle arquitectónico y de diseño ha sido pensado para crear 
+                una experiencia de vida única. Espacios que fluyen naturalmente, integrando el interior 
+                con el exterior, la luz natural y la ventilación.
+            </p>
+            <p class="section-text">
+                Terrazas y jardines al interior de las residencias agregan espacios verdes que enriquecen 
+                el paisaje y mejoran tu calidad de vida diaria.
+            </p>
+        </div>
+        <div class="split-image">
+            <img src="assets/images/estilo-vida.jpg" alt="Estilo de Vida Bella Vista">
+        </div>
+    </section>
+
+    <!-- Precios Section -->
+    <section id="precios" class="pricing-section">
+        <div class="pricing-container">
+            <h2 class="section-label">PRECIOS</h2>
+            <h3 class="section-title">Inversión en tu futuro</h3>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="pricing-price">$450,000</div>
+                    <h4 class="pricing-title">Residencia Estándar</h4>
+                    <p class="pricing-description">3 dormitorios, 320 m² terreno, 223 m² construidos</p>
+                    <button class="pill-btn">Consultar Disponibilidad</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Más Popular</div>
+                    <div class="pricing-price">$680,000</div>
+                    <h4 class="pricing-title">Residencia Premium</h4>
+                    <p class="pricing-description">4 dormitorios, 450 m² terreno, 350 m² construidos</p>
+                    <button class="pill-btn">Consultar Disponibilidad</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-price">Personalizado</div>
+                    <h4 class="pricing-title">Residencia Personalizada</h4>
+                    <p class="pricing-description">Diseño a medida según tus necesidades</p>
+                    <button class="pill-btn">Solicitar Cotización</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería Section -->
+    <section id="galeria" class="gallery-section">
+        <div class="gallery-container">
+            <h2 class="section-label">GALERÍA</h2>
+            <h3 class="section-title">Descubre cada detalle</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item" data-image="assets/images/gallery-1.jpg">
+                    <img src="assets/images/gallery-1.jpg" alt="Galería Bella Vista 1">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item" data-image="assets/images/gallery-2.jpg">
+                    <img src="assets/images/gallery-2.jpg" alt="Galería Bella Vista 2">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item" data-image="assets/images/gallery-3.jpg">
+                    <img src="assets/images/gallery-3.jpg" alt="Galería Bella Vista 3">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item" data-image="assets/images/gallery-4.jpg">
+                    <img src="assets/images/gallery-4.jpg" alt="Galería Bella Vista 4">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item" data-image="assets/images/gallery-5.jpg">
+                    <img src="assets/images/gallery-5.jpg" alt="Galería Bella Vista 5">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item" data-image="assets/images/gallery-6.jpg">
+                    <img src="assets/images/gallery-6.jpg" alt="Galería Bella Vista 6">
+                    <div class="gallery-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-image" src="" alt="Lightbox image">
+        <button class="lightbox-prev">&#10094;</button>
+        <button class="lightbox-next">&#10095;</button>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact-section">
+        <div class="contact-container">
+            <h2 class="section-label">CONTACTO</h2>
+            <h3 class="section-title">Déjanos tus datos para ponernos en contacto contigo</h3>
+            <form id="contact-form" class="contact-form">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" placeholder="Nombre" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="Correo" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" name="phone" placeholder="Teléfono" required>
+                </div>
+                <button type="submit" class="pill-btn">Enviar</button>
+            </form>
+            <div id="form-message" class="form-message"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4 class="footer-title">Contacto</h4>
+                <p>+591 77350602</p>
+                <p>+591 62010393</p>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-title">Dirección</h4>
+                <p>Edificio You Plaza, Pb Of 01<br>Equipetrol Norte</p>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-title">Síguenos</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link">Facebook</a>
+                    <a href="#" class="social-link">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Bella Vista todos los derechos reservados.</p>
+            <a href="#" class="footer-link">Políticas de privacidad</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
