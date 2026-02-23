@@ -14,6 +14,11 @@ class BotSoberano:
     def __init__(self):
         print("🤖 BOT SOBERANO ACTIVADO — listo para aplicar correcciones")
 
+        # ── 🛡️ AIRBAG — Estado de cobertura de capital ──
+        self._respaldos = {}               # {Path: contenido_original}
+        self._protecciones_activadas = []   # archivos donde el airbag actuó
+        self._umbral_riesgo = 0.4           # 40% de cambio = régimen de riesgo
+
     # ============================================================
     # 🟣 FASE 1 — Corrección mecánica
     # ============================================================
@@ -31,9 +36,12 @@ class BotSoberano:
         for archivo in archivos:
             self._corregir_archivo_mecanico(archivo)
 
+        self._reporte_cobertura()  # 🛡️ AIRBAG: reporte de protección
         print("✅ FASE 1 completa — el repositorio está sintácticamente limpio.")
 
     def _corregir_archivo_mecanico(self, archivo: Path):
+        self._crear_respaldo(archivo)  # 🛡️ AIRBAG: snapshot antes de tocar
+
         contenido_original = archivo.read_text(encoding="utf-8", errors="ignore").splitlines()
         contenido = []
         blank_streak = 0
@@ -55,6 +63,9 @@ class BotSoberano:
             contenido.append(linea_mod)
 
         if modificado:
+            # 🛡️ AIRBAG: evaluar riesgo antes de escribir
+            if not self._con_airbag(archivo, contenido):
+                return  # capital protegido, no se escribe
             archivo.write_text("\n".join(contenido) + "\n", encoding="utf-8")
             print(f"🔧 Archivo corregido: {archivo}")
 
@@ -97,12 +108,15 @@ class BotSoberano:
                     archivo, patron, tipo_match, accion, restricciones
                 )
 
+        self._reporte_cobertura()  # 🛡️ AIRBAG: reporte de protección
         print("\n🟢 FASE 2 finalizada — Parcheo quirúrgico completo.")
 
     # ========================================================================
     # 🔧 IMPLEMENTACIÓN INTERNA DE PARCHEO
     # ========================================================================
     def _aplicar_error_en_archivo(self, archivo, patron, tipo_match, accion, restricciones):
+        self._crear_respaldo(archivo)  # 🛡️ AIRBAG: snapshot antes de tocar
+
         contenido = archivo.read_text(encoding="utf-8", errors="ignore").splitlines()
         original = list(contenido)
         idx_objetivo = None
@@ -146,6 +160,10 @@ class BotSoberano:
 
         elif tipo_accion == "crear_alias":
             self._accion_insertar_bloque(contenido, idx_objetivo, accion, antes=False)
+
+        # 🛡️ AIRBAG: evaluar riesgo antes de escribir
+        if not self._con_airbag(archivo, contenido):
+            return  # capital protegido, no se escribe
 
         archivo.write_text("\n".join(contenido) + "\n", encoding="utf-8")
 
@@ -203,6 +221,96 @@ class BotSoberano:
 
     def _accion_reemplazar_return(self, contenido, idx, accion):
         contenido[idx] = accion["nuevo_bloque"]
+
+    # ========================================================================
+    # 🛡️ AIRBAG — Cobertura de capital (protección en régimen de riesgo)
+    # ========================================================================
+    def _crear_respaldo(self, archivo: Path):
+        """Snapshot del archivo ANTES de cualquier modificación."""
+        try:
+            self._respaldos[archivo] = archivo.read_text(encoding="utf-8", errors="ignore")
+        except Exception as e:
+            print(f"⚠️ AIRBAG: no se pudo respaldar {archivo}: {e}")
+
+    def _evaluar_riesgo(self, archivo: Path, contenido_nuevo: list) -> bool:
+        """
+        Evalúa si el cambio propuesto supera el umbral de riesgo.
+        Retorna True si el cambio es PELIGROSO y debe ser bloqueado.
+        Criterios:
+          - Reducción drástica de líneas (archivo encogió > umbral)
+          - Cambio masivo de contenido (ratio difflib < 1 - umbral)
+        """
+        original = self._respaldos.get(archivo)
+        if original is None:
+            return False  # sin respaldo, no hay contra qué comparar
+
+        lineas_orig = original.splitlines()
+        lineas_new = contenido_nuevo
+
+        # Criterio 1: archivo se encogió demasiado
+        if len(lineas_orig) > 0:
+            ratio_lineas = len(lineas_new) / len(lineas_orig)
+            if ratio_lineas < (1 - self._umbral_riesgo):
+                print(f"🛡️ AIRBAG ACTIVADO en {archivo}: "
+                      f"reducción de {len(lineas_orig)}→{len(lineas_new)} líneas "
+                      f"({ratio_lineas:.0%} del original)")
+                return True
+
+        # Criterio 2: similitud de contenido demasiado baja
+        ratio_similitud = difflib.SequenceMatcher(
+            None, lineas_orig, lineas_new
+        ).ratio()
+        if ratio_similitud < (1 - self._umbral_riesgo):
+            print(f"🛡️ AIRBAG ACTIVADO en {archivo}: "
+                  f"similitud {ratio_similitud:.0%} (umbral mínimo {1 - self._umbral_riesgo:.0%})")
+            return True
+
+        return False
+
+    def _restaurar_respaldo(self, archivo: Path):
+        """Restaura el archivo a su estado original (rollback)."""
+        original = self._respaldos.get(archivo)
+        if original is not None:
+            archivo.write_text(original, encoding="utf-8")
+            self._protecciones_activadas.append(str(archivo))
+            print(f"🛡️ AIRBAG: {archivo} restaurado a su estado original")
+
+    def _con_airbag(self, archivo: Path, contenido_nuevo: list) -> bool:
+        """
+        Wrapper de protección. Retorna True si es SEGURO escribir.
+        Si detecta riesgo → restaura y retorna False.
+        Actúa como airbag: transparente en operación normal,
+        solo interviene en régimen de riesgo.
+        """
+        try:
+            if self._evaluar_riesgo(archivo, contenido_nuevo):
+                self._restaurar_respaldo(archivo)
+                return False  # BLOQUEADO — capital protegido
+            return True  # SEGURO — expansión permitida
+        except Exception as e:
+            print(f"🛡️ AIRBAG (excepción): {archivo} — {e}")
+            self._restaurar_respaldo(archivo)
+            return False
+
+    def _reporte_cobertura(self):
+        """Reporte final de la cobertura del airbag."""
+        total = len(self._respaldos)
+        protegidos = len(self._protecciones_activadas)
+        print("\n" + "=" * 60)
+        print("🛡️ REPORTE DE COBERTURA — AIRBAG")
+        print("=" * 60)
+        print(f"   Archivos analizados : {total}")
+        print(f"   Protecciones activas: {protegidos}")
+        if protegidos == 0:
+            print("   Estado: ✅ Operación limpia — sin intervención necesaria")
+        else:
+            print("   Estado: 🛡️ Capital protegido en los siguientes archivos:")
+            for a in self._protecciones_activadas:
+                print(f"      → {a}")
+        print("=" * 60)
+        # Reset para siguiente fase
+        self._respaldos.clear()
+        self._protecciones_activadas.clear()
 
     # ========================================================================
     # 🔧 UTILIDADES
